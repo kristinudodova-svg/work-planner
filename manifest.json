@@ -1,1 +1,16 @@
-{"name":"Героический планнер","short_name":"Герои","description":"Расписание и миссии в ярком комиксном стиле","lang":"ru","start_url":"./","scope":"./","display":"standalone","orientation":"portrait-primary","background_color":"#f7efda","theme_color":"#ffd32a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "Убранство Небожителей",
+  "short_name": "Небожители",
+  "description": "Личный планер в эстетике Благословения небожителей",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#171919",
+  "theme_color": "#191a1b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
