@@ -1,33 +1,50 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171b2b"><title>Workspace</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="description" content="Уютный планнер для работы, смен, задач и финансов">
+  <title>Workspace — рабочий планнер</title>
+  <link rel="manifest" href="manifest.json?v=9">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
-<aside class="sidebar">
-  <div class="brand"><span class="brand-mark">W</span><div><strong>workspace</strong><small>personal planner</small></div></div>
-  <button class="profile"><span class="avatar">K</span><div><strong>Мои рабочие дела</strong><small>личное пространство</small></div><span>•••</span></button>
-  <nav>
-    <button class="nav active" data-view="calendar"><span>▦</span> Календарь</button>
-    <button class="nav" data-view="tasks"><span>✓</span> Задачи <b id="taskCount">0</b></button>
-    <button class="nav" data-view="money"><span>₽</span> Финансы</button>
-  </nav>
-  <div class="month-archive"><small>АРХИВ МЕСЯЦЕВ</small><div id="archive"></div></div>
-  <button class="new-month" id="newMonth">＋ Новый месяц</button>
-</aside>
-<main>
-  <header><button class="mobile-menu" id="mobileMenu">☰</button><div><small id="headerKicker">РАБОЧИЙ КАЛЕНДАРЬ</small><h1 id="title">Календарь</h1></div><button class="theme" id="theme">◐</button></header>
-  <section id="calendarView" class="view active">
-    <div class="calendar-head"><button class="circle" id="prevMonth">‹</button><h2 id="monthTitle"></h2><button class="circle" id="nextMonth">›</button><button class="primary" id="addEvent">＋ Добавить</button></div>
-    <div class="calendar-layout"><div class="calendar" id="calendar"></div><aside class="day-panel"><h3 id="selectedDate"></h3><div id="dayDetails"></div></aside></div>
-  </section>
-  <section id="tasksView" class="view"><div class="view-head"><div><small>СПИСОК ДЕЛ</small><h2>Задачи</h2></div><button class="primary" id="addTask">＋ Новая задача</button></div><div class="task-columns"><div><h3>Нужно сделать</h3><div id="todoTasks"></div></div><div><h3>Выполнено</h3><div id="doneTasks"></div></div></div></section>
-  <section id="moneyView" class="view"><div class="view-head"><div><small>ФИНАНСОВЫЙ ПЛАН</small><h2>Доходы и траты</h2></div><button class="primary" id="addTransaction">＋ Добавить</button></div><div class="money-cards"><article><small>БАЗОВАЯ ЗП</small><strong id="salaryValue">0 ₽</strong></article><article><small>ПРЕМИИ</small><strong id="bonusValue">0 ₽</strong></article><article><small>БУДУЩИЕ ТРАТЫ</small><strong id="expenseValue">0 ₽</strong></article><article class="accent"><small>ИТОГО ОЖИДАЕТСЯ</small><strong id="totalValue">0 ₽</strong></article></div><div class="finance-list" id="financeList"></div></section>
-</main>
-
-<dialog id="eventDialog"><form id="eventForm"><h2 id="eventDialogTitle">Новое событие</h2><input type="hidden" id="eventId"><label>Название<input id="eventTitle" required></label><label>Тип<select id="eventType"><option>Смена</option><option>Событие</option><option>Встреча</option><option>Запись</option><option>Отпуск</option></select></label><div class="row"><label>Дата<input type="date" id="eventDate" required></label><label>Время<input type="time" id="eventTime"></label></div><label>Заметка<textarea id="eventNote" rows="3"></textarea></label><div class="actions"><button type="button" class="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
-<dialog id="taskDialog"><form id="taskForm"><h2>Новая задача</h2><input type="hidden" id="taskId"><label>Задача<input id="taskTitle" required></label><div class="row"><label>Срок<input type="date" id="taskDate"></label><label>Приоритет<select id="taskPriority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select></label></div><label>Описание<textarea id="taskNote" rows="3"></textarea></label><div class="actions"><button type="button" class="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
-<dialog id="financeDialog"><form id="financeForm"><h2>Финансовая запись</h2><input type="hidden" id="financeId"><label>Название<input id="financeTitle" required></label><label>Тип<select id="financeType"><option>Зарплата</option><option>Премия</option><option>Расход</option></select></label><div class="row"><label>Сумма<input type="number" id="financeAmount" min="0" step="1" required></label><label>Дата<input type="date" id="financeDate"></label></div><div class="actions"><button type="button" class="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
-<script src="app.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
-</body></html>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Workspace — главная"><span class="brand-mark">w</span><span><strong>workspace</strong><small>ваше тихое место</small></span></a>
+    <div class="profile"><span class="avatar">✿</span><span><strong>Мои рабочие дела</strong><small>личный планнер</small></span></div>
+    <nav aria-label="Разделы">
+      <button type="button" class="nav active" data-view="calendar"><span>▦</span> Календарь</button>
+      <button type="button" class="nav" data-view="tasks"><span>✓</span> Задачи <b id="taskCount">0</b></button>
+      <button type="button" class="nav" data-view="money"><span>◌</span> Финансы</button>
+    </nav>
+    <div class="month-archive"><small class="eyebrow">ВАШИ МЕСЯЦЫ</small><div id="archive"></div></div>
+    <button type="button" class="new-month" id="newMonth">＋ Создать следующий месяц</button>
+    <div class="sidebar-note">делайте дела<br>в своём ритме <span>♡</span></div>
+  </aside>
+  <main>
+    <header><button type="button" class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button><div><small class="eyebrow">ПЛАНИРУЙТЕ С ЗАБОТОЙ О СЕБЕ</small><h1 id="title">Календарь</h1></div><div class="header-date" id="todayLabel"></div></header>
+    <section id="calendarView" class="view active">
+      <div class="calendar-head"><div><small class="eyebrow">ВАШ РИТМ И ПЛАНЫ</small><h2 id="monthTitle"></h2></div><div class="month-controls"><button type="button" class="circle" id="prevMonth" aria-label="Предыдущий месяц">‹</button><button type="button" class="circle" id="nextMonth" aria-label="Следующий месяц">›</button><button type="button" class="primary" id="addEvent">＋ Добавить событие</button></div></div>
+      <div class="calendar-layout"><div class="calendar" id="calendar"></div><aside class="day-panel"><div class="panel-kicker">ВАШ ДЕНЬ</div><h3 id="selectedDate"></h3><div id="dayDetails"></div></aside></div>
+    </section>
+    <section id="tasksView" class="view">
+      <div class="view-head"><div><small class="eyebrow">НЕ СПЕША, ПО ОДНОМУ ДЕЛУ</small><h2>Задачи</h2></div><button type="button" class="primary" id="addTask">＋ Новая задача</button></div>
+      <div class="task-columns"><div class="list-panel"><h3>В планах <span>✦</span></h3><div id="todoTasks"></div></div><div class="list-panel"><h3>Готово <span>♡</span></h3><div id="doneTasks"></div></div></div>
+    </section>
+    <section id="moneyView" class="view">
+      <div class="view-head"><div><small class="eyebrow">ФИНАНСЫ БЕЗ ЛИШНЕГО ШУМА</small><h2>Доходы и расходы</h2></div><button type="button" class="primary" id="addTransaction">＋ Добавить запись</button></div>
+      <div class="currency-line"><label for="currencySelect">Валюта планирования</label><select id="currencySelect" aria-label="Валюта планирования"><option value="BYN">BYN · белорусский рубль</option><option value="RUB">RUB · российский рубль</option><option value="USD">USD · доллар США</option><option value="EUR">EUR · евро</option></select><span>Смена валюты меняет отображение, но не конвертирует введённые суммы.</span></div>
+      <div class="money-cards"><article><small>ЗАРПЛАТА</small><strong id="salaryValue">0 BYN</strong><span>основной доход</span></article><article><small>ПРЕМИИ</small><strong id="bonusValue">0 BYN</strong><span>дополнительный доход</span></article><article><small>ПЛАНИРУЕМЫЕ РАСХОДЫ</small><strong id="expenseValue">0 BYN</strong><span>будущие траты</span></article><article class="accent"><small>ОЖИДАЕМЫЙ ОСТАТОК</small><strong id="totalValue">0 BYN</strong><span>доходы за вычетом расходов</span></article></div>
+      <div class="finance-list" id="financeList"></div>
+    </section>
+  </main>
+  <dialog id="eventDialog"><form id="eventForm"><div class="dialog-kicker">КАЛЕНДАРЬ</div><h2 id="eventDialogTitle">Новое событие</h2><label>Название<input id="eventTitle" required maxlength="100" placeholder="Например, смена в кафе"></label><label>Тип<select id="eventType"><option>Смена</option><option>Событие</option><option>Встреча</option><option>Напоминание</option><option>Отпуск</option></select></label><div class="row"><label>Дата<input type="date" id="eventDate" required></label><label>Время<input type="time" id="eventTime"></label></div><label>Заметка<textarea id="eventNote" rows="3" placeholder="Что важно не забыть?"></textarea></label><div class="actions"><button type="button" class="secondary cancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form></dialog>
+  <dialog id="taskDialog"><form id="taskForm"><div class="dialog-kicker">МАЛЕНЬКИЙ ШАГ — ТОЖЕ ПРОГРЕСС</div><h2>Новая задача</h2><label>Что нужно сделать?<input id="taskTitle" required maxlength="120" placeholder="Название задачи"></label><div class="row"><label>Срок<input type="date" id="taskDate"></label><label>Приоритет<select id="taskPriority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select></label></div><label>Заметка<textarea id="taskNote" rows="3" placeholder="Подробности"></textarea></label><div class="actions"><button type="button" class="secondary cancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form></dialog>
+  <dialog id="financeDialog"><form id="financeForm"><div class="dialog-kicker">ФИНАНСОВАЯ ЗАПИСЬ</div><h2>Добавить доход или расход</h2><label>Название<input id="financeTitle" required maxlength="100" placeholder="Например, зарплата за месяц"></label><label>Тип<select id="financeType"><option>Зарплата</option><option>Премия</option><option>Расход</option></select></label><div class="row"><label>Сумма (<span id="formCurrency">BYN</span>)<input type="number" id="financeAmount" min="0" step="0.01" required placeholder="0,00"></label><label>Дата<input type="date" id="financeDate"></label></div><div class="actions"><button type="button" class="secondary cancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form></dialog>
+  <noscript>Для работы планнера включите JavaScript в браузере.</noscript>
+  <script src="app.js?v=9"></script>
+  <script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=9',{updateViaCache:'none'}).catch(console.warn));</script>
+</body>
+</html>
