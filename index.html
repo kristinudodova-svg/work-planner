@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171b2b"><title>Workspace</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <aside class="sidebar">
@@ -29,5 +29,5 @@
 <dialog id="eventDialog"><form id="eventForm"><h2 id="eventDialogTitle">Новое событие</h2><input type="hidden" id="eventId"><label>Название<input id="eventTitle" required></label><label>Тип<select id="eventType"><option>Смена</option><option>Событие</option><option>Встреча</option><option>Запись</option><option>Отпуск</option></select></label><div class="row"><label>Дата<input type="date" id="eventDate" required></label><label>Время<input type="time" id="eventTime"></label></div><label>Заметка<textarea id="eventNote" rows="3"></textarea></label><div class="actions"><button type="button" class="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
 <dialog id="taskDialog"><form id="taskForm"><h2>Новая задача</h2><input type="hidden" id="taskId"><label>Задача<input id="taskTitle" required></label><div class="row"><label>Срок<input type="date" id="taskDate"></label><label>Приоритет<select id="taskPriority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select></label></div><label>Описание<textarea id="taskNote" rows="3"></textarea></label><div class="actions"><button type="button" class="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
 <dialog id="financeDialog"><form id="financeForm"><h2>Финансовая запись</h2><input type="hidden" id="financeId"><label>Название<input id="financeTitle" required></label><label>Тип<select id="financeType"><option>Зарплата</option><option>Премия</option><option>Расход</option></select></label><div class="row"><label>Сумма<input type="number" id="financeAmount" min="0" step="1" required></label><label>Дата<input type="date" id="financeDate"></label></div><div class="actions"><button type="button" class="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
-<script src="app.js"></script>
+<script src="app.js"></script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>

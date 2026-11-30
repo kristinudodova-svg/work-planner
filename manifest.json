@@ -1,3 +1,3 @@
 {
-  "name":"Рабочий планнер Workspace","short_name":"Workspace","lang":"ru","start_url":"./","scope":"./","display":"standalone","background_color":"#f3f2ef","theme_color":"#20212a","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "name":"Рабочий планнер Workspace","short_name":"Workspace","lang":"ru","start_url":"./","scope":"./","display":"standalone","orientation":"portrait-primary","background_color":"#f3f2ef","theme_color":"#20212a","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
